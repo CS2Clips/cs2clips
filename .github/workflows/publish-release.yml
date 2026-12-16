@@ -50,7 +50,12 @@ jobs:
             done
             flags=(--repo "$REPO" --title "$title" --notes-file notes.md --target "$target")
             if [ "$prerelease" = "true" ]; then flags+=(--prerelease); fi
-            gh release create "$tag" files/* "${flags[@]}"
+            # the draft goes first, as it holds the tag name; its files and notes are kept here
             gh api -X DELETE "repos/$REPO/releases/$id"
+            if ! gh release create "$tag" files/* "${flags[@]}"; then
+              echo "::error::Publishing $tag failed; putting the draft back."
+              gh release create "$tag" files/* "${flags[@]}" --draft
+              exit 1
+            fi
             echo "Published $tag"
           done < drafts.txt
