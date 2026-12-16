@@ -2,10 +2,14 @@ name: Publish releases
 
 # A release is uploaded as a draft, which only the maintainers can see. This workflow publishes
 # every draft again as github-actions[bot] (same tag, title, notes and files) and deletes the
-# draft, so the public release page names the bot. It runs on a schedule: a scheduled run names
-# nobody either. GitHub turns schedules off in a repository with no activity for 60 days; turn it
-# back on in the Actions tab if that happens. "Run workflow" in the Actions tab publishes at once,
-# but that run's page shows who started it.
+# draft, so the public release page names the bot.
+#
+# It runs on a schedule. The Actions tab names, on every scheduled run, whoever last turned the
+# workflow on or last edited its cron line. So whenever a run is not the bot's, the last step turns
+# the workflow off and on again with the bot's own token, and the runs after it name the bot. Doing
+# that every few weeks should also keep GitHub from switching the schedule off after 60 days
+# without commits (release.ps1 turns it back on if it ever is off). "Run workflow" in the Actions
+# tab publishes at once, but that run's page shows who started it.
 on:
   schedule:
     - cron: "17,47 * * * *"
@@ -13,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: publish-release
@@ -70,3 +75,29 @@ jobs:
             fi
             echo "Published $tag"
           done
+
+      - name: Keep the schedule the bot's
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+          RUN: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          workflow=$(gh api "repos/$REPO/actions/runs/$RUN" --jq '.workflow_id')
+          changed=$(gh api "repos/$REPO/actions/workflows/$workflow" --jq '.updated_at')
+          days=$(( ($(date +%s) - $(date -d "$changed" +%s)) / 86400 ))
+          if [[ "$ACTOR" == github-actions* ]] && [ "$days" -lt 30 ]; then
+            echo "The schedule is the bot's (turned on $days days ago)."
+            exit 0
+          fi
+          gh api -X PUT "repos/$REPO/actions/workflows/$workflow/disable"
+          for try in 1 2 3 4 5; do
+            if gh api -X PUT "repos/$REPO/actions/workflows/$workflow/enable"; then
+              echo "Turned the workflow off and on again: it was $ACTOR's, turned on $days days ago."
+              exit 0
+            fi
+            sleep $((try * 10))
+          done
+          echo "::error::Could not turn the workflow back on: turn it on in the Actions tab."
+          exit 1
