@@ -4,10 +4,12 @@ name: Publish releases
 # every draft again as github-actions[bot] (same tag, title, notes and files) and deletes the
 # draft, so the public release page names the bot. It runs on a schedule: a scheduled run names
 # nobody either. GitHub turns schedules off in a repository with no activity for 60 days; turn it
-# back on in the Actions tab if that happens.
+# back on in the Actions tab if that happens. "Run workflow" in the Actions tab publishes at once,
+# but that run's page shows who started it.
 on:
   schedule:
     - cron: "17,47 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
