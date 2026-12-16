@@ -24,11 +24,14 @@ pick through CS2 itself, so the clips look exactly like the game:
   in your demos of that map and kept clear of smokes. An optional CCTV look is included.
 - **Close moments become one take**: kills in the same round a few seconds apart are recorded in
   one go. Your view keeps running, while the victim view and the map cam cut to the next victim.
-- **One after the other or side by side**, and optionally everything joined into one video.
+- **Layouts**: one view after the other, side by side, or **vertical 9:16** for TikTok, Shorts and
+  Reels (two views stacked). Optionally everything is also joined into one video.
+- **HUD**: keep the full game HUD, only the kill feed, or none at all.
 
 Highlights are found for you: **won clutches** (1v1 up to 1v5) run from the moment the player was
 left alone to the round won, and **4K and ACE** rounds are one clip each. Your match cards show them
-at a glance.
+at a glance, and the **★ Highlights** button picks the best moments of a match in one click: won
+clutches, 3K and up, and wallbang, no-scope, blind and mid-air kills.
 
 Filter by kills, multi-kills, clutches, headshots, smokes, flashes, HEs and molotovs, or only
 grenades that hit an enemy. Choose whose clips to make from the scoreboard: yours, a teammate's or
@@ -38,8 +41,9 @@ an enemy's.
 
 - Windows 10 or 11 (64-bit)
 - CS2 installed through Steam
-- A demo: in CS2 go to **Watch → Your Matches** and download a match. FACEIT demos (`.dem.zst`)
-  work too: put them in your Downloads folder or open them with **Open demo…**
+- A demo: in CS2 go to **Watch → Your Matches** and download a match. Compressed downloads work
+  too: FACEIT (`.dem.zst`) and Valve replay links (`.dem.bz2`, `.dem.gz`). Put them in your
+  Downloads folder or open them with **Open demo…**
 
 ## How to use
 
@@ -49,9 +53,11 @@ an enemy's.
    - The first start downloads the recording tools, [HLAE](https://www.advancedfx.org/) and
      [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) (about 50 MB), from their official GitHub releases.
 2. **Pick a match.** Your recent demos show up by themselves, with the score and your stats.
-   Search, filter by map or result, and sort them.
+   Search, filter by map or result, and sort them. Right-click a match to open it with its
+   highlights picked, show the demo in its folder, or move it to the Recycle Bin.
 3. **Pick moments.** Choose whose clips, what kind of moments, and click rows to pick some
-   (Ctrl/Shift for several). With none picked, all shown moments are recorded.
+   (Ctrl/Shift for several), or let **★ Highlights** pick them. With none picked, all shown moments
+   are recorded.
 4. **Pick views and layout**, then click **Create clips**.
    - Close CS2 first. CS2 Clips starts it through HLAE and records each view while the demo plays,
      with CS2 tucked away at the edge of the screen. You can keep using your PC.
@@ -67,6 +73,8 @@ an enemy's.
   recording finish and CS2 close by itself, then start CS2 normally to play.
 - **Privacy**: everything happens on your PC. The app only goes online to download HLAE and
   FFmpeg once and to check for new versions on this page.
+- **Old demos**: CS2 only plays demos from recent game versions. After some CS2 updates, older
+  demos stop playing in CS2, and so in CS2 Clips. Record your favourite matches while they are fresh.
 - **Updates**: when a new version is out, an **Update** button shows up in the app's header.
 - **Files**: settings, caches and the log live in `%LOCALAPPDATA%\CS2Clips`.
   To uninstall, delete `CS2Clips.exe` and that folder.
@@ -78,7 +86,10 @@ an enemy's.
 | No matches on the home screen | Download a match in CS2 (**Watch → Your Matches**), or use **Open demo…** |
 | "CS2 was not found" | CS2 Clips finds CS2 through Steam. Start Steam once, or reinstall CS2 in a Steam library |
 | Recording does not start | Close CS2 completely and try again. Check that HLAE is not blocked by your antivirus |
+| "CS2 could not play this demo" | The demo is from an older CS2 version. After some updates CS2 no longer plays older demos; recent matches work |
+| "CS2 stopped recording" | Try again. If it keeps happening, check that the demo plays in CS2 itself and report it with the log |
 | A clip has no map cam | No camera spot on record sees that area yet. More demos of that map give more spots |
+| Your antivirus blocks `CS2Clips.exe` | New, unsigned apps are sometimes flagged by mistake. Check that the file's SHA-256 matches the one on the release page, then allow it |
 | Anything else | Open an [issue](https://github.com/CS2Clips/cs2clips/issues/new/choose) and attach `%LOCALAPPDATA%\CS2Clips\work\log.txt` |
 
 ## Feedback
