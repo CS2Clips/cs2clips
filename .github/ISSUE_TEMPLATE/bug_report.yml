@@ -46,7 +46,8 @@ body:
     attributes:
       label: Log file
       description: |
-        Please attach `%LOCALAPPDATA%\CS2Clips\work\log.txt` (paste that path in the Explorer address bar).
+        Please attach `%LOCALAPPDATA%\CS2Clips\work\log.txt`: in the app, **Help → Report a problem** shows it
+        (or paste that path in the Explorer address bar).
         Drag the file into this box. It holds no passwords, but it can contain player names from your demos.
   - type: textarea
     id: more

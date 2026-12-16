@@ -64,7 +64,7 @@ an enemy's.
    - Recording happens in real time: a 10-second moment takes about 10 seconds per view, plus
      loading.
 5. **Done.** The clips open in a results window. They are saved in **Videos\CS2 Clips**, in a
-   folder named after the demo.
+   folder named after the demo. **My clips** in the header opens that folder at any time.
 
 ## Good to know
 
@@ -74,7 +74,8 @@ an enemy's.
 - **Privacy**: everything happens on your PC. The app only goes online to download HLAE and
   FFmpeg once and to check for new versions on this page.
 - **Old demos**: CS2 only plays demos from recent game versions. After some CS2 updates, older
-  demos stop playing in CS2, and so in CS2 Clips. Record your favourite matches while they are fresh.
+  demos stop playing in CS2, and so in CS2 Clips: their match cards say **TOO OLD FOR CS2**.
+  Record your favourite matches while they are fresh.
 - **Updates**: when a new version is out, an **Update** button shows up in the app's header.
 - **Files**: settings, caches and the log live in `%LOCALAPPDATA%\CS2Clips`.
   To uninstall, delete `CS2Clips.exe` and that folder.
@@ -84,13 +85,14 @@ an enemy's.
 | Problem | Try this |
 | --- | --- |
 | No matches on the home screen | Download a match in CS2 (**Watch → Your Matches**), or use **Open demo…** |
-| "CS2 was not found" | CS2 Clips finds CS2 through Steam. Start Steam once, or reinstall CS2 in a Steam library |
+| CS2 is not found | CS2 Clips finds CS2 through Steam. If it can't, it asks you to show it `cs2.exe`, in `...\steamapps\common\Counter-Strike Global Offensive\game\bin\win64` |
 | Recording does not start | Close CS2 completely and try again. Check that HLAE is not blocked by your antivirus |
 | "CS2 could not play this demo" | The demo is from an older CS2 version. After some updates CS2 no longer plays older demos; recent matches work |
 | "CS2 stopped recording" | Try again. If it keeps happening, check that the demo plays in CS2 itself and report it with the log |
+| "CS2 closed before the recording was finished" | CS2 crashed or was closed. Try again, maybe with fewer moments at a time |
 | A clip has no map cam | No camera spot on record sees that area yet. More demos of that map give more spots |
 | Your antivirus blocks `CS2Clips.exe` | New, unsigned apps are sometimes flagged by mistake. Check that the file's SHA-256 matches the one on the release page, then allow it |
-| Anything else | Open an [issue](https://github.com/CS2Clips/cs2clips/issues/new/choose) and attach `%LOCALAPPDATA%\CS2Clips\work\log.txt` |
+| Anything else | Open an [issue](https://github.com/CS2Clips/cs2clips/issues/new/choose) and attach `%LOCALAPPDATA%\CS2Clips\work\log.txt`. In the app, **Help → Report a problem** opens both |
 
 ## Feedback
 
