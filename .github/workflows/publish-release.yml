@@ -35,6 +35,10 @@ jobs:
           while read -r id; do
             gh api "repos/$REPO/releases/$id" > release.json
             tag=$(jq -r '.tag_name' release.json)
+            if [[ "$tag" == untagged-* ]]; then
+              echo "::warning::Draft $id has no tag yet; give it one (like v1.2.0) to publish it."
+              continue
+            fi
             title=$(jq -r '.name // .tag_name' release.json)
             target=$(jq -r '.target_commitish' release.json)
             prerelease=$(jq -r '.prerelease' release.json)
