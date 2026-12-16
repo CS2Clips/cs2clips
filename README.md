@@ -1,0 +1,95 @@
+<h1 align="center">CS2 Clips</h1>
+
+<p align="center">
+  <b>Turn your CS2 demos into video clips of your kills, seen from both sides.</b><br>
+  Free for Windows. Pick a match, pick moments, and the clips come out ready to share.
+</p>
+
+<p align="center">
+  <a href="https://github.com/CS2Clips/cs2clips/releases/latest/download/CS2Clips.exe"><b>⬇ Download CS2Clips.exe</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/CS2Clips/cs2clips/releases">All releases</a>
+  &nbsp;·&nbsp; <a href="https://github.com/CS2Clips/cs2clips/issues/new/choose">Report a bug or ask for a feature</a>
+</p>
+
+![Your matches in CS2 Clips](docs/home.png)
+
+## What it does
+
+CS2 Clips reads a demo, finds every kill, multi-kill, clutch and grenade, and records the moments you
+pick through CS2 itself, so the clips look exactly like the game:
+
+- **Your view**: the moment from the eyes of the player who made it.
+- **Victim view**: the same moment from the other side.
+- **Map cam**: a fixed "security camera" spot that sees the action, picked from the lines of sight
+  in your demos of that map and kept clear of smokes. An optional CCTV look is included.
+- **Close moments become one take**: kills in the same round a few seconds apart are recorded in
+  one go. Your view keeps running, while the victim view and the map cam cut to the next victim.
+- **One after the other or side by side**, and optionally everything joined into one video.
+
+Highlights are found for you: **won clutches** (1v1 up to 1v5) run from the moment the player was
+left alone to the round won, and **4K and ACE** rounds are one clip each. Your match cards show them
+at a glance.
+
+Filter by kills, multi-kills, clutches, headshots, smokes, flashes, HEs and molotovs, or only
+grenades that hit an enemy. Choose whose clips to make from the scoreboard: yours, a teammate's or
+an enemy's.
+
+## Requirements
+
+- Windows 10 or 11 (64-bit)
+- CS2 installed through Steam
+- A demo: in CS2 go to **Watch → Your Matches** and download a match. FACEIT demos (`.dem.zst`)
+  work too: put them in your Downloads folder or open them with **Open demo…**
+
+## How to use
+
+1. **Download** `CS2Clips.exe` and run it. There is nothing to install.
+   - Windows may say *"Windows protected your PC"* because the app is new and not signed.
+     Click **More info → Run anyway**.
+   - The first start downloads the recording tools, [HLAE](https://www.advancedfx.org/) and
+     [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) (about 50 MB), from their official GitHub releases.
+2. **Pick a match.** Your recent demos show up by themselves, with the score and your stats.
+   Search, filter by map or result, and sort them.
+3. **Pick moments.** Choose whose clips, what kind of moments, and click rows to pick some
+   (Ctrl/Shift for several). With none picked, all shown moments are recorded.
+4. **Pick views and layout**, then click **Create clips**.
+   - Close CS2 first. CS2 Clips starts it through HLAE and records each view while the demo plays,
+     with CS2 tucked away at the edge of the screen. You can keep using your PC.
+   - Recording happens in real time: a 10-second moment takes about 10 seconds per view, plus
+     loading.
+5. **Done.** The clips open in a results window. They are saved in **Videos\CS2 Clips**, in a
+   folder named after the demo.
+
+## Good to know
+
+- **VAC and `-insecure`**: HLAE starts CS2 with the `-insecure` launch option. In that mode CS2
+  cannot join VAC-secured servers, which keeps recording tools and your account apart. Let the
+  recording finish and CS2 close by itself, then start CS2 normally to play.
+- **Privacy**: everything happens on your PC. The app only goes online to download HLAE and
+  FFmpeg once and to check for new versions on this page.
+- **Updates**: when a new version is out, an **Update** button shows up in the app's header.
+- **Files**: settings, caches and the log live in `%LOCALAPPDATA%\CS2Clips`.
+  To uninstall, delete `CS2Clips.exe` and that folder.
+
+## Troubleshooting
+
+| Problem | Try this |
+| --- | --- |
+| No matches on the home screen | Download a match in CS2 (**Watch → Your Matches**), or use **Open demo…** |
+| "CS2 was not found" | CS2 Clips finds CS2 through Steam. Start Steam once, or reinstall CS2 in a Steam library |
+| Recording does not start | Close CS2 completely and try again. Check that HLAE is not blocked by your antivirus |
+| A clip has no map cam | No camera spot on record sees that area yet. More demos of that map give more spots |
+| Anything else | Open an [issue](https://github.com/CS2Clips/cs2clips/issues/new/choose) and attach `%LOCALAPPDATA%\CS2Clips\work\log.txt` |
+
+## Feedback
+
+Bugs and ideas are welcome in [Issues](https://github.com/CS2Clips/cs2clips/issues/new/choose).
+Please search first in case someone already asked.
+
+## License
+
+CS2 Clips is free to use but not open source: see [LICENSE](LICENSE). It is built on open source
+software listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+CS2 Clips is not affiliated with or endorsed by Valve Corporation. Counter-Strike and CS2 are
+trademarks of Valve Corporation.

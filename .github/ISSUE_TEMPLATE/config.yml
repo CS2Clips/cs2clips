@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Guide and troubleshooting
+    url: https://github.com/CS2Clips/cs2clips#how-to-use
+    about: How to use CS2 Clips, and fixes for common problems

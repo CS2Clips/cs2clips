@@ -1,0 +1,55 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! Please search the [existing issues](https://github.com/CS2Clips/cs2clips/issues) first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: |
+        1. Opened a Mirage match
+        2. Picked 3 kills, views Player + Victim, side by side
+        3. Clicked Create clips: CS2 opened, then nothing happened
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CS2 Clips version
+      description: Shown next to the title at the top of the app, like v1.0.0
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: demo
+    attributes:
+      label: Where is the demo from?
+      options:
+        - CS2 matchmaking or Premier (Watch → Your Matches)
+        - FACEIT
+        - Another site or a server
+        - Not about a demo
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: |
+        Please attach `%LOCALAPPDATA%\CS2Clips\work\log.txt` (paste that path in the Explorer address bar).
+        Drag the file into this box. It holds no passwords, but it can contain player names from your demos.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Screenshots, or a link to the demo if it only happens with one match.

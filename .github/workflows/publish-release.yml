@@ -1,0 +1,52 @@
+name: Publish releases
+
+# A release is uploaded as a draft, which only the maintainers can see. This workflow publishes
+# every draft again as github-actions[bot] (same tag, title, notes and files) and deletes the
+# draft, so the public release page names the bot. It runs on a schedule: a scheduled run names
+# nobody either. GitHub turns schedules off in a repository with no activity for 60 days; turn it
+# back on in the Actions tab if that happens.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish drafts as the bot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          gh api "repos/$REPO/releases?per_page=100" --jq '.[] | select(.draft) | .id' > drafts.txt
+          if [ ! -s drafts.txt ]; then
+            echo "No drafts to publish."
+            exit 0
+          fi
+          while read -r id; do
+            gh api "repos/$REPO/releases/$id" > release.json
+            tag=$(jq -r '.tag_name' release.json)
+            title=$(jq -r '.name // .tag_name' release.json)
+            target=$(jq -r '.target_commitish' release.json)
+            prerelease=$(jq -r '.prerelease' release.json)
+            jq -r '.body // ""' release.json > notes.md
+            rm -rf files && mkdir files
+            jq -r '.assets[] | "\(.id) \(.name)"' release.json | while read -r asset name; do
+              gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$asset" > "files/$name"
+              echo "Got $name ($(stat -c %s "files/$name") bytes)"
+            done
+            flags=(--repo "$REPO" --title "$title" --notes-file notes.md --target "$target")
+            if [ "$prerelease" = "true" ]; then flags+=(--prerelease); fi
+            gh release create "$tag" files/* "${flags[@]}"
+            gh api -X DELETE "repos/$REPO/releases/$id"
+            echo "Published $tag"
+          done < drafts.txt
