@@ -27,12 +27,13 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          gh api "repos/$REPO/releases?per_page=100" --jq '.[] | select(.draft) | .id' > drafts.txt
-          if [ ! -s drafts.txt ]; then
+          list=$(gh api "repos/$REPO/releases?per_page=100" --jq '.[] | select(.draft) | .id')
+          if [ -z "$list" ]; then
             echo "No drafts to publish."
             exit 0
           fi
-          while read -r id; do
+          mapfile -t drafts <<< "$list"
+          for id in "${drafts[@]}"; do
             gh api "repos/$REPO/releases/$id" > release.json
             tag=$(jq -r '.tag_name' release.json)
             if [[ "$tag" == untagged-* ]]; then
@@ -44,8 +45,16 @@ jobs:
             prerelease=$(jq -r '.prerelease' release.json)
             jq -r '.body // ""' release.json > notes.md
             rm -rf files && mkdir files
-            jq -r '.assets[] | "\(.id) \(.name)"' release.json | while read -r asset name; do
-              gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$asset" > "files/$name"
+            listed=$(jq -r '.assets[] | "\(.id) \(.name)"' release.json)
+            if [ -z "$listed" ]; then
+              echo "::warning::Draft $tag has no files yet; it is published on a later run."
+              continue
+            fi
+            mapfile -t assets <<< "$listed"
+            for line in "${assets[@]}"; do
+              asset=${line%% *}
+              name=${line#* }
+              gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$asset" > "files/$name" < /dev/null
               echo "Got $name ($(stat -c %s "files/$name") bytes)"
             done
             flags=(--repo "$REPO" --title "$title" --notes-file notes.md --target "$target")
@@ -58,4 +67,4 @@ jobs:
               exit 1
             fi
             echo "Published $tag"
-          done < drafts.txt
+          done
