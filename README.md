@@ -39,7 +39,8 @@ an enemy's.
 
 ## Requirements
 
-- Windows 10 or 11 (64-bit)
+- Windows 10 or 11 (64-bit), with Microsoft Edge WebView2. It is part of Windows 11 and of most
+  Windows 10 PCs; if it is missing, the app offers Microsoft's download page.
 - CS2 installed through Steam
 - A demo: in CS2 go to **Watch → Your Matches** and download a match. Compressed downloads work
   too: FACEIT (`.dem.zst`) and Valve replay links (`.dem.bz2`, `.dem.gz`). Put them in your
@@ -63,8 +64,12 @@ an enemy's.
      with CS2 tucked away at the edge of the screen. You can keep using your PC.
    - Recording happens in real time: a 10-second moment takes about 10 seconds per view, plus
      loading.
-5. **Done.** The clips open in a results window. They are saved in **Videos\CS2 Clips**, in a
-   folder named after the demo. **My clips** in the header opens that folder at any time.
+5. **Done.** The clips open in the app's own player. They are saved in **Videos\CS2 Clips**, in a
+   folder named after the demo. **My clips** in the sidebar shows all of them at any time.
+   - The video with every moment joined has **chapters**: its seek bar is split into one part per
+     moment, as on YouTube. Hover to see the round and kill, or click a chapter under the player.
+     VLC and MPC-HC show the chapters too.
+   - Keys: Space play/pause, ←/→ 5 s, J/L 10 s, ↑/↓ previous/next, F full screen, M mute.
 
 ## Good to know
 
@@ -79,7 +84,7 @@ an enemy's.
 - **Old demos**: CS2 only plays demos from recent game versions. After some CS2 updates, older
   demos stop playing in CS2, and so in CS2 Clips: their match cards say **TOO OLD FOR CS2**.
   Record your favourite matches while they are fresh.
-- **Updates**: when a new version is out, an **Update** button shows up in the app's header.
+- **Updates**: when a new version is out, an **Update** button shows up in the app's sidebar.
 - **Files**: settings, caches and the log live in `%LOCALAPPDATA%\CS2Clips`.
   To uninstall, delete `CS2Clips.exe` and that folder.
 
@@ -100,7 +105,7 @@ an enemy's.
 ## Support CS2 Clips
 
 CS2 Clips is free and has no ads. It is made by one person in their spare time, and every CS2
-update can mean work to keep it recording. The **♥ Donate** button at the bottom of the app leads
+update can mean work to keep it recording. The **♥ Donate** button in the app's sidebar leads
 here.
 
 Donations are being set up and the link will appear in this section. Until then, the best ways to
