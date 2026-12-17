@@ -71,8 +71,11 @@ an enemy's.
 - **VAC and `-insecure`**: HLAE starts CS2 with the `-insecure` launch option. In that mode CS2
   cannot join VAC-secured servers, which keeps recording tools and your account apart. Let the
   recording finish and CS2 close by itself, then start CS2 normally to play.
+- **Languages**: English, Português and Русский. The app starts in your Windows language; the
+  button at the bottom left switches it.
 - **Privacy**: everything happens on your PC. The app only goes online to download HLAE and
-  FFmpeg once and to check for new versions on this page.
+  FFmpeg once, to check for new versions on this page, and to read where the Donate button
+  leads ([links.json](links.json)). It sends nothing about you or your matches.
 - **Old demos**: CS2 only plays demos from recent game versions. After some CS2 updates, older
   demos stop playing in CS2, and so in CS2 Clips: their match cards say **TOO OLD FOR CS2**.
   Record your favourite matches while they are fresh.
@@ -93,6 +96,16 @@ an enemy's.
 | A clip has no map cam | No camera spot on record sees that area yet. More demos of that map give more spots |
 | Your antivirus blocks `CS2Clips.exe` | New, unsigned apps are sometimes flagged by mistake. Check that the file's SHA-256 matches the one on the release page, then allow it |
 | Anything else | Open an [issue](https://github.com/CS2Clips/cs2clips/issues/new/choose) and attach `%LOCALAPPDATA%\CS2Clips\work\log.txt`. In the app, **Help → Report a problem** opens both |
+
+## Support CS2 Clips
+
+CS2 Clips is free and has no ads. It is made by one person in their spare time, and every CS2
+update can mean work to keep it recording. The **♥ Donate** button at the bottom of the app leads
+here.
+
+Donations are being set up and the link will appear in this section. Until then, the best ways to
+help are to ⭐ star this page, share your clips and the app with friends, and
+[report problems](https://github.com/CS2Clips/cs2clips/issues/new/choose) when something goes wrong.
 
 ## Feedback
 
