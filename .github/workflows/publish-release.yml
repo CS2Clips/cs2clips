@@ -4,12 +4,12 @@ name: Publish releases
 # every draft again as github-actions[bot] (same tag, title, notes and files) and deletes the
 # draft, so the public release page names the bot.
 #
-# It runs on a schedule. The Actions tab names, on every scheduled run, whoever last turned the
-# workflow on or last edited its cron line. So whenever a run is not the bot's, the last step turns
-# the workflow off and on again with the bot's own token, and the runs after it name the bot. Doing
+# The release script starts it as soon as it has uploaded a draft; the schedule is the fallback.
+# The Actions tab names, on every scheduled run, whoever last turned the workflow on or last edited
+# its cron line. So whenever a run is not github-actions[bot]'s, the last step turns the workflow
+# off and on again with the bot's own token, and the scheduled runs after it name the bot. Doing
 # that every few weeks should also keep GitHub from switching the schedule off after 60 days
-# without commits (release.ps1 turns it back on if it ever is off). "Run workflow" in the Actions
-# tab publishes at once, but that run's page shows who started it.
+# without commits (the release script turns it back on if it ever is off).
 on:
   schedule:
     - cron: "17,47 * * * *"
