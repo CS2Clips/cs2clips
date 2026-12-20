@@ -108,8 +108,12 @@ CS2 Clips is free and has no ads. It is made by one person in their spare time, 
 update can mean work to keep it recording. The **♥ Donate** button in the app's sidebar leads
 here.
 
-Donations are being set up and the link will appear in this section. Until then, the best ways to
-help are to ⭐ star this page, share your clips and the app with friends, and
+**[♥ Donate with Pix on LivePix](https://livepix.gg/cs2clips)**: any amount from R$ 1. LivePix takes
+Pix only for now, so it needs a Brazilian bank account.
+
+**[♥ Doe com Pix pela LivePix](https://livepix.gg/cs2clips)**: qualquer valor a partir de R$ 1.
+
+Other ways to help: ⭐ star this page, share your clips and the app with friends, and
 [report problems](https://github.com/CS2Clips/cs2clips/issues/new/choose) when something goes wrong.
 
 ## Feedback
