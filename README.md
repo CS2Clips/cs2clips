@@ -1,22 +1,54 @@
+<p align="center"><b>English</b> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a></p>
+
 <h1 align="center">CS2 Clips</h1>
 
 <p align="center">
   <b>Turn your CS2 demos into video clips of your kills, seen from both sides.</b><br>
-  Free for Windows. Pick a match, pick moments, and the clips come out ready to share.
+  Free for Windows. Pick a match, pick the moments, and the clips come out ready to share.
 </p>
 
 <p align="center">
   <a href="https://github.com/CS2Clips/cs2clips/releases/latest/download/CS2Clips.exe"><b>⬇ Download CS2Clips.exe</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/CS2Clips/cs2clips/releases">All releases</a>
-  &nbsp;·&nbsp; <a href="https://github.com/CS2Clips/cs2clips/issues/new/choose">Report a bug or ask for a feature</a>
+  &nbsp;·&nbsp; <a href="https://github.com/CS2Clips/cs2clips/releases">Releases</a>
+  &nbsp;·&nbsp; <a href="https://github.com/CS2Clips/cs2clips/issues/new/choose">Report a bug or suggest a feature</a>
 </p>
 
-![Your matches in CS2 Clips](docs/home.png)
+## What is it?
 
-## What it does
+Counter-Strike 2 saves your matches as **demos**: files that replay the whole match. CS2 Clips reads a demo,
+finds the kills, clutches and grenades in it, and records the ones you pick as **video files**, with no
+editing and no need to have been recording while you played.
 
-CS2 Clips reads a demo, finds every kill, multi-kill, clutch and grenade, and records the moments you
-pick through CS2 itself, so the clips look exactly like the game:
+And because a demo holds everyone's view, the same kill can be shown **through your eyes, through the
+victim's eyes, and from a fixed camera on the map**.
+
+![One kill from three views, and the three ways to put the views together](docs/en/views.jpg)
+
+## How it works, in three steps
+
+### 1. Pick a match
+
+Download a match in CS2 (**Watch → Your Matches**) and it shows up here by itself, with the score and your stats.
+
+![The matches screen](docs/en/matches.jpg)
+
+### 2. Pick the moments
+
+Every kill, multi-kill, clutch and grenade is in the list. Click the ones you want, or let **★ Highlights** pick the best ones. On the right, choose the views and how they are put together.
+
+![The moments of a match, with four highlights picked](docs/en/moments.jpg)
+
+### 3. Get your clips
+
+Click **Create clips**. CS2 opens, plays the demo and records each moment by itself. The videos then open in the app, and the one with every moment joined has chapters.
+
+![The finished clips in the app's player](docs/en/clips.jpg)
+
+<sub>The matches and players in these pictures are made up, and the recorded game is shown as a drawing.</sub>
+
+## Everything it does
+
+The clips are recorded in CS2 itself, so they look exactly like the game, at your own resolution and 60 fps:
 
 - **Your view**: the moment from the eyes of the player who made it.
 - **Victim view**: the same moment from the other side.
